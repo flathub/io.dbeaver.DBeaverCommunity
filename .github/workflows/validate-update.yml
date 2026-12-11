@@ -274,7 +274,7 @@ jobs:
           path: |
             ~/.local/share/flatpak
             ~/.cache/flatpak-builder
-          key: flatpak-${{ runner.os }}-v1-runtime51-openjdk21
+          key: flatpak-${{ runner.os }}-v1-runtime51-openjdk25
           restore-keys: |
             flatpak-${{ runner.os }}-v1-
 
@@ -291,7 +291,7 @@ jobs:
         run: |
           flatpak --user install -y flathub org.gnome.Sdk//51
           flatpak --user install -y flathub org.gnome.Platform//51
-          flatpak --user install -y flathub org.freedesktop.Sdk.Extension.openjdk21//26.08
+          flatpak --user install -y flathub org.freedesktop.Sdk.Extension.openjdk25//26.08
 
       - name: Build test package
         run: |
