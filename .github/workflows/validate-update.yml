@@ -263,6 +263,7 @@ jobs:
     permissions:
       contents: read
     needs: validate-sources
+    if: always() && (needs.validate-sources.result == 'success' || needs.validate-sources.result == 'skipped')
 
     steps:
       - name: Checkout
@@ -274,7 +275,7 @@ jobs:
           path: |
             ~/.local/share/flatpak
             ~/.cache/flatpak-builder
-          key: flatpak-${{ runner.os }}-v1-runtime51-openjdk21
+          key: flatpak-${{ runner.os }}-v1-runtime51-openjdk25
           restore-keys: |
             flatpak-${{ runner.os }}-v1-
 
@@ -291,7 +292,7 @@ jobs:
         run: |
           flatpak --user install -y flathub org.gnome.Sdk//51
           flatpak --user install -y flathub org.gnome.Platform//51
-          flatpak --user install -y flathub org.freedesktop.Sdk.Extension.openjdk21//26.08
+          flatpak --user install -y flathub org.freedesktop.Sdk.Extension.openjdk25//26.08
 
       - name: Build test package
         run: |
@@ -303,6 +304,7 @@ jobs:
           flatpak --user install -y db-testing-repo io.dbeaver.DBeaverCommunity
 
       - name: Verify built output version is consistent
+        if: needs.validate-sources.outputs.release_ver != ''
         shell: bash
         env:
           RELEASE_VER: ${{ needs.validate-sources.outputs.release_ver }}
@@ -319,8 +321,65 @@ jobs:
           flatpak run --command=sh io.dbeaver.DBeaverCommunity -c \
             'test -x /app/bin/dbeaver-wrapper && test -x /app/bin/dbeaver'
 
+      - name: Verify bundled JRE supports shipped class files
+        run: |
+          flatpak run --command=sh io.dbeaver.DBeaverCommunity -c '
+            python3 - << "PY"
+          import glob, os, struct, subprocess, zipfile
+
+          props = subprocess.check_output(
+              ["/app/jre/bin/java", "-XshowSettings:properties", "-version"],
+              stderr=subprocess.STDOUT, text=True,
+          )
+          jre_major = int(float(next(
+              l.split("=", 1)[1] for l in props.splitlines() if "java.class.version =" in l
+          )))
+
+          max_major = 0
+          max_entry = ""
+          for jar in sorted(glob.glob("/app/bin/plugins/*.jar")):
+              with zipfile.ZipFile(jar) as zf:
+                  for info in zf.infolist():
+                      if not info.filename.endswith(".class") or info.filename == "module-info.class":
+                          continue
+                      if info.filename.startswith("META-INF/versions/"):
+                          continue
+                      with zf.open(info) as f:
+                          hdr = f.read(8)
+                      if len(hdr) == 8 and hdr[:4] == b"\xca\xfe\xba\xbe":
+                          major = struct.unpack(">H", hdr[6:8])[0]
+                          if major > max_major:
+                              max_major = major
+                              max_entry = f"{os.path.basename(jar)}:{info.filename}"
+
+          print(f"JRE max class version: {jre_major}; max plugin class version: {max_major} ({max_entry})")
+          assert max_major <= jre_major, f"Class version {max_major} > JRE {jre_major}"
+          PY
+          '
+
+      - name: Run launcher self-checks
+        run: |
+          bash .github/test_run_migrate.sh
+          bash .github/test_run_plugins.sh
+          bash .github/test_run_ssh.sh
+
       - name: Smoke test
         shell: bash
         run: |
+          set -euo pipefail
           timeout 20s xvfb-run -a flatpak run io.dbeaver.DBeaverCommunity >smoke.log 2>&1 || rc=$?
-          test "${rc:-0}" -eq 0 -o "${rc:-0}" -eq 124
+          if [ "${rc:-0}" -ne 124 ]; then
+            echo "Expected timeout exit code 124 (app stayed running), got ${rc:-0}"
+            cat smoke.log
+            exit 1
+          fi
+          if grep -qE 'UnsupportedClassVersionError|LinkageError' smoke.log; then
+            echo "Java linkage/class-version error detected in smoke.log:"
+            cat smoke.log
+            exit 1
+          fi
+          if ! grep -qE 'DBeaver .* is starting|Configure workbench window' smoke.log; then
+            echo "DBeaver did not reach startup milestone in smoke.log:"
+            cat smoke.log
+            exit 1
+          fi
