@@ -41,6 +41,164 @@
         <color type="primary" scheme_preference="dark">#324658</color>
     </branding>
     <releases>
+        <release version="26.3.0" date="2026-11-30">
+            <description>
+                <p>Changes since 26.2.5:</p>
+                <p>Security:</p>
+                <ul>
+                    <li>Updated the bundled Java runtime to address the Java4Shell vulnerability, which could allow remote code execution (CVE-2026-114938) (not fixed on Windows ARM64)</li>
+                    <li>Preserved technical identifiers and message delimiters in sanitized diagnostic archives</li>
+                </ul>
+                <p>AI Assistant:</p>
+                <ul>
+                    <li>Fixed automatic announcements of submitted messages and completed AI responses in JAWS on Windows</li>
+                    <li>Included index definitions when AI requests table details with indexes enabled</li>
+                    <li>Fixed input and output token counts for Ollama responses</li>
+                    <li>Added table and view name filtering, system-object visibility controls, and schema-level selection actions to AI context selection</li>
+                    <li>Fixed AI Chat taking focus from the previously active editor or view during startup</li>
+                </ul>
+                <p>SQL Editor:</p>
+                <ul>
+                    <li>Added controls for placing query results below or to the right of the SQL editor</li>
+                    <li>Added semantic highlighting, reference navigation, and outline support for EXPLAIN statements</li>
+                    <li>Fixed an intermittent error that prevented the SQL outline from updating</li>
+                    <li>Fixed a startup freeze in the Eclipse plugin when restoring a SQL editor with the Outline view open</li>
+                    <li>Fixed script import file masks matching filenames without the requested extension (thanks to @fizzbeom)</li>
+                </ul>
+                <p>Metadata Editor:</p>
+                <ul>
+                    <li>Fixed checkbox colors and Windows text-input borders in open object editors after switching themes</li>
+                </ul>
+                <p>Data Editor:</p>
+                <ul>
+                    <li>Added separate options to hide columns containing only NULL values, empty strings, or both</li>
+                    <li>Restored filter-history navigation after applying the first filter to results from SQL script execution</li>
+                    <li>Filter settings and filter-value dialogs now remain open while working with data, apply changes explicitly, and discard unapplied edits when closed</li>
+                    <li>Aligned plain-text results with text-editor color preferences and added a contrasting current-cell highlight</li>
+                    <li>Added theme-aware cell hover highlighting to plain-text results in grid and record modes</li>
+                    <li>Made the Apply button available on every tab of Result Set Order/Filter Settings</li>
+                    <li>Restored keyboard navigation and selection in the filter-history dropdown, including navigation to Manage filters</li>
+                </ul>
+                <p>Data transfer:</p>
+                <ul>
+                    <li>Fixed import transformation expressions reading the wrong source column when other columns were skipped (thanks to @fizzbeom)</li>
+                </ul>
+                <p>Connectivity:</p>
+                <ul>
+                    <li>Connection type settings now show the connection name in the dialog title (thanks to @fizzbeom)</li>
+                    <li>Restored the Test Connection button when creating a connection through Ctrl+N and the New Object wizard</li>
+                    <li>Shortened displayed authorization links to prevent oversized sign-in dialogs while preserving the complete URL for opening and copying</li>
+                    <li>Added mouse-wheel scrolling and fixed separators and overflow scroll buttons in connection category lists</li>
+                </ul>
+                <p>Task Management:</p>
+                <ul>
+                    <li>Native tool tasks now report a missing connection and prompt users to select another connection instead of failing with an unexpected error (thanks to @HMertly)</li>
+                    <li>Added a Create Task toolbar button, placed common task types first, and supplied unique default names for new tasks</li>
+                    <li>Added task renaming through the standard Rename command and configuration wizard, with validation of empty and duplicate names</li>
+                </ul>
+                <p>Navigator:</p>
+                <ul>
+                    <li>Fixed "Link with editor" for externally created non-SQL files in imported projects</li>
+                    <li>Fixed reopening newly created tables after renaming, saving, and reconnecting from their editors</li>
+                    <li>Displayed connections and folders directly under projects in the data source selector and limited automatic expansion to the active project</li>
+                    <li>Fixed moving connection folders to the project root by dropping them onto a root-level connection</li>
+                </ul>
+                <p>Product configuration:</p>
+                <ul>
+                    <li>Fixed excessive CPU usage while the Product Configuration dialog is open during startup</li>
+                </ul>
+                <p>Miscellaneous:</p>
+                <ul>
+                    <li>DBeaver now requires Java 25 to run</li>
+                    <li>Fixed metadata lookups and duplicate SQL LIMIT clauses when using a Turkish or Azerbaijani JVM locale (thanks to @SamuelAdigos)</li>
+                    <li>Read-only text now matches macOS dialog backgrounds, and task error colors update immediately in the task list and history</li>
+                    <li>Update controls now use blue backgrounds for minor releases and green backgrounds for major releases</li>
+                    <li>The update toolbar button now turns red when an applicable patch is available, even when the patch has no severity metadata</li>
+                </ul>
+                <p>New drivers:</p>
+                <ul>
+                    <li>Added the PolarDB-X driver (thanks to @uuz21181522)</li>
+                </ul>
+                <p>Databases</p>
+                <p>Apache Kylin:</p>
+                <ul>
+                    <li>Updated the driver documentation link in driver settings (thanks to @farisbasha)</li>
+                </ul>
+                <p>Apache Kyuubi:</p>
+                <ul>
+                    <li>Fixed duplicate procedure nodes when multiple SQL function aliases share an implementation</li>
+                </ul>
+                <p>Db2:</p>
+                <ul>
+                    <li>Fixed binary literals in SQL exports and generated INSERT statements (thanks to @adi567sin-beep)</li>
+                </ul>
+                <p>Dremio:</p>
+                <ul>
+                    <li>Updated the driver documentation link in driver settings (thanks to @farisbasha)</li>
+                </ul>
+                <p>Greenplum:</p>
+                <ul>
+                    <li>Fixed aggregate function DDL generation on legacy server versions</li>
+                </ul>
+                <p>H2:</p>
+                <ul>
+                    <li>Updated driver icons to use the standard blue and the same logo at different sizes</li>
+                </ul>
+                <p>Informix:</p>
+                <ul>
+                    <li>Fixed saving changes to NCHAR columns in the Data Editor (thanks to @koleo9am)</li>
+                </ul>
+                <p>Manticore Search:</p>
+                <ul>
+                    <li>Added explicit pagination for table browsing and ordinary SELECT results instead of returning only the default 20 rows</li>
+                </ul>
+                <p>MySQL:</p>
+                <ul>
+                    <li>Fixed false validation errors for built-in functions, including IF and GREATEST</li>
+                    <li>Opened string-backed date and time values in the text editor without calendar-conversion errors or changes to the global editor preference</li>
+                    <li>Updated the downloadable Windows native clients to version 8.0.46</li>
+                </ul>
+                <p>Oracle:</p>
+                <ul>
+                    <li>Added SYSASM, SYSBACKUP, SYSDG, SYSKM, and SYSRAC to the connection role selector (thanks to @chiefgecko)</li>
+                    <li>Fixed false error highlighting for aliased ROWID references in generated UPDATE statements</li>
+                    <li>Fixed index DDL loading failures in Oracle 23 caused by the automatic metadata optimizer version setting</li>
+                    <li>Improved package metadata loading performance (thanks to @cypherbits)</li>
+                </ul>
+                <p>PostgreSQL:</p>
+                <ul>
+                    <li>Added a "Rows per INSERT" setting for native backups using PostgreSQL 12 or newer clients</li>
+                    <li>Fixed alias resolution and autocomplete for queries containing ARRAY subqueries</li>
+                    <li>Fixed Explain Execution Plan for queries with leading or trailing comments (thanks to @SemTiOne)</li>
+                    <li>Fixed generated function DDL omitting WITH GRANT OPTION (thanks to @fizzbeom)</li>
+                    <li>Fixed generated table grants when privileges have different grant options (thanks to @yuki-nakano-520)</li>
+                    <li>Fixed Google Cloud SQL instance names being enclosed in square brackets when generating connection URLs in Host/Instance mode</li>
+                    <li>Fixed NOT NULL constraint syntax when copying tables</li>
+                    <li>Updated the downloadable Windows native clients to version 19.0</li>
+                </ul>
+                <p>Snowflake:</p>
+                <ul>
+                    <li>Fixed an error when reading array values containing a trailing comma (thanks to @SamuelAdigos)</li>
+                </ul>
+                <p>SQL Server:</p>
+                <ul>
+                    <li>Fixed clearing table, column, and procedure comments when checking existing comments failed or used a different database context (thanks to @ninadsutrave)</li>
+                    <li>Fixed filtered-index predicates missing from index properties and generated DDL</li>
+                    <li>Fixed names displayed for routine return parameters</li>
+                </ul>
+                <p>Vertica:</p>
+                <ul>
+                    <li>Fixed SSL connections on Java 25 when using legacy SSL settings or the driver's default TLS mode</li>
+                </ul>
+                <p>Localization:</p>
+                <ul>
+                    <li>Expanded translations for application menus, settings, confirmation and error dialogs, and AI Chat</li>
+                    <li>Custom panel layouts are now preserved when changing the interface language and restarting</li>
+                    <li>Tips of the Day now follow the application language, with English fallback when a translation is unavailable</li>
+                </ul>
+            </description>
+            <url>https://github.com/dbeaver/dbeaver/releases/tag/26.3.0</url>
+        </release>
         <release version="26.2.5" date="2026-11-15">
             <description>
                 <p>AI Assistant:</p>
