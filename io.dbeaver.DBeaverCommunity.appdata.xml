@@ -41,6 +41,289 @@
         <color type="primary" scheme_preference="dark">#324658</color>
     </branding>
     <releases>
+        <release version="26.3.1" date="2026-12-18">
+            <description>
+                <p>Added integration with DataDam, a new DBeaver service:</p>
+                <ul>
+                    <li>Synchronize your DBeaver projects across devices</li>
+                    <li>Connect your AI assistants to your databases through DataDam using MCP</li>
+                </ul>
+                <p>AI Assistant:</p>
+                <ul>
+                    <li>Added the option to delete conversations in AI Chat</li>
+                    <li>AI Chat now displays images at their original resolution and preserves GIF animation</li>
+                    <li>Consecutive tool calls are now grouped in an expandable summary</li>
+                    <li>Added shortcuts to connection-specific AI settings in the Navigator and the AI toolbar menu</li>
+                    <li>Fixed loading AI connection settings saved in earlier versions</li>
+                    <li>Fixed changing a conversation's access scope disabling AI for the connection</li>
+                    <li>Fixed the AI engine assignment when switching profiles in conversations stored in memory (thanks to @chanyang721)</li>
+                    <li>Fixed the connection scope dropdown and automatic column sizing in AI preferences</li>
+                    <li>Improved the contrast of the database selection summary in dark themes</li>
+                    <li>Fixed a startup issue that could prevent DBeaver from restoring the workspace layout when AI Chat was unavailable</li>
+                </ul>
+                <p>SQL Editor:</p>
+                <ul>
+                    <li>Added a warning before opening SQL files that may exceed available memory, with an option to open them in an external application</li>
+                    <li>Improved recognition of aggregate functions, window clauses, grouping expressions, and QUALIFY</li>
+                    <li>Fixed highlighting and column completion in parenthesized Boolean conditions</li>
+                    <li>SQL scripts now initialize result tabs as needed instead of creating them all at once</li>
+                    <li>Updated layout controls and panel resizing in the SQL Editor and Data Editor. The layout switch is hidden when panels are closed</li>
+                    <li>Fixed low contrast for matching brackets in dark themes</li>
+                    <li>Fixed selection size information being cut off in the status bar (thanks to @Forry-xrm)</li>
+                    <li>Fixed editor freezes when parsing scripts with very long lines and batch delimiters (thanks to @qq2514568380)</li>
+                    <li>Fixed SQL generation for identifiers consisting of a single quotation mark (thanks to @fizzbeom)</li>
+                </ul>
+                <p>Metadata Editor:</p>
+                <ul>
+                    <li>Added a warning when changing DDL options would discard unsaved source edits (thanks to @NikRom5531)</li>
+                    <li>Fixed saving new virtual foreign keys that map one source column to multiple target columns</li>
+                    <li>Fixed reconnecting disconnected object editors from the main toolbar</li>
+                    <li>Fixed errors when refreshing or reconnecting after saving a new table</li>
+                    <li>Fixed errors when closing an object editor before it finished loading</li>
+                </ul>
+                <p>Data Editor:</p>
+                <ul>
+                    <li>Detailed query execution statistics and warnings are now available in a panel that can stay open while you work</li>
+                    <li>Fixed query errors being truncated or disappearing from the status bar</li>
+                    <li>The Values panel now remembers the word wrap setting when switching cells</li>
+                    <li>Added Copy to the context menu of the Text presentation (thanks to @qq2514568380)</li>
+                    <li>Fixed Fit Screen column sizing and moved sort and filter controls closer to column labels</li>
+                    <li>Improved selection contrast in dark themes. Dragging inside a selection now selects a new range; use Alt+drag to copy values to the SQL Editor</li>
+                    <li>Fixed inconsistent grid separators and selection borders at high display scaling</li>
+                    <li>Fixed Copy as SQL using the wrong table when a query returns multiple result sets</li>
+                    <li>Fixed missing navigation links and read-only results after following foreign keys and rerunning queries (thanks to @JuniorIkee)</li>
+                    <li>Fixed an error when dragging rows containing empty arrays into the SQL Editor</li>
+                    <li>Fixed lost change highlighting for composite and array values in the Value panel (thanks to @NikRom5531)</li>
+                    <li>Fixed the standalone LOB editor ignoring the content's character encoding (thanks to @fredrikalund)</li>
+                    <li>Fixed errors when entering backslashes in value filters</li>
+                    <li>Fixed access to table and row properties in virtual column expressions</li>
+                </ul>
+                <p>Diagram:</p>
+                <ul>
+                    <li>Added an option to color relationships by their foreign key ON DELETE rules (thanks to @SimonSimCity)</li>
+                    <li>Added Save and Revert buttons to the custom diagram toolbar</li>
+                    <li>Fixed toolbar actions becoming inaccessible in narrow diagram editors</li>
+                    <li>Fixed virtual foreign key direction when connecting a single-column primary key to part of a composite key (thanks to @zsewasdsdsd)</li>
+                </ul>
+                <p>Data transfer:</p>
+                <ul>
+                    <li>XLSX export is now available without installing the Office extension</li>
+                    <li>Fixed incorrect worksheet dimensions in exported XLSX files</li>
+                    <li>XLSX export now writes binary values using the selected encoding instead of a placeholder (thanks to @EastLord)</li>
+                    <li>Added reusable source-to-target column mapping rules in Data Transfer preferences</li>
+                    <li>Transformation expressions can now reference skipped source columns</li>
+                    <li>Clicking a successful export notification now opens the exported file's folder</li>
+                    <li>Preserved the case of quoted and mixed-case table names during transfer (thanks to @cypherbits)</li>
+                    <li>Preserved non-ASCII letters in table and column names in XML and DbUnit exports (thanks to @b84330808)</li>
+                    <li>Fixed invalid XML element names in DbUnit exports when the selected encoding cannot represent the original names (thanks to @Suvrat1629)</li>
+                    <li>Prevented duplicate XML attribute names in DbUnit exports when converting column names to the selected encoding (thanks to @Saai343)</li>
+                    <li>JSON export now writes NaN and infinite values as strings to produce valid JSON (thanks to @RupeshMaster)</li>
+                    <li>Fixed empty dropdowns and missing checkboxes in JSON export settings</li>
+                </ul>
+                <p>Connectivity:</p>
+                <ul>
+                    <li>Added confirmation before deleting configured SSH jump servers</li>
+                    <li>Fixed SSH connections requiring public key and password authentication in sequence with JSch (thanks to @lukekeum)</li>
+                    <li>Fixed queries hanging when multiple connections sharing an SSH tunnel recover at the same time</li>
+                    <li>Fixed Escape not closing the connection dialog after opening SSH settings on macOS</li>
+                    <li>Fixed credential trimming to remove non-breaking spaces without removing the letter Š (thanks to @lingyicute)</li>
+                    <li>Fixed the driver download prompt reopening after cancellation</li>
+                    <li>Native client downloads now show continuous progress across all files</li>
+                    <li>Fixed retrying native client downloads after failures or cancellations</li>
+                    <li>Fixed duplicate Maven repository entries after restoring defaults (thanks to @fizzbeom)</li>
+                    <li>Fixed stale Maven repository properties after restoring defaults (thanks to @pcbeingused33)</li>
+                </ul>
+                <p>Task Management:</p>
+                <ul>
+                    <li>SQL script tasks now retain file references when scripts or their folders are renamed or moved within a project</li>
+                </ul>
+                <p>Navigator:</p>
+                <ul>
+                    <li>Fixed Database Navigator failing to load on Linux when WebKitGTK is missing</li>
+                    <li>Clicking a connection name in a successful invalidation notification now selects it in the Database Navigator</li>
+                </ul>
+                <p>Security:</p>
+                <ul>
+                    <li>DuckDB connections with unsafe native extension settings now require explicit approval [severity: critical]</li>
+                    <li>Strengthened JDBC connection parameter validation for MySQL, ClickHouse, Db2 JCC, and Apache Kyuubi [severity: critical]</li>
+                    <li>Fixed repeated macOS Keychain prompts while preserving access from older DBeaver versions</li>
+                    <li>Fixed errors opening AI settings when the Linux keyring encryption key is unavailable</li>
+                </ul>
+                <p>Miscellaneous:</p>
+                <ul>
+                    <li>Preferences can now stay open while you work. Use Ctrl+Alt+S on Windows and Linux or Cmd+, on macOS</li>
+                    <li>DBeaver now notifies you at startup about critical updates affecting your installed version</li>
+                    <li>Fixed installation cache cleanup removing user-installed extensions (thanks to @XuXcode)</li>
+                    <li>Updated desktop icons, including table icons and SQL Editor gutter markers</li>
+                    <li>Fixed menu and tab icon colors after switching themes</li>
+                    <li>Fixed disabled toolbar icons and vertical result-set buttons not following theme changes</li>
+                    <li>Restored editor tabs now retain their original icons after restarting DBeaver</li>
+                    <li>Fixed notification placement on multiple monitors and when moving the application window</li>
+                    <li>Improved tree selection and hover highlighting on Windows and fixed clipped borders at fractional display scaling</li>
+                    <li>Fixed clipped selection borders in the Files view on Windows at fractional display scaling</li>
+                    <li>Fixed database full-text search incorrectly applying existing table filters</li>
+                    <li>Dashboard configuration now scrolls vertically to keep all fields accessible when the dialog is resized</li>
+                    <li>Checkbox appearance preferences now show label, alignment, and color settings only in Text mode</li>
+                </ul>
+                <p>Driver updates:</p>
+                <ul>
+                    <li>BigQuery driver was updated to version 1.12.0</li>
+                    <li>ClickHouse driver was updated to version 0.11.2</li>
+                </ul>
+                <p>Databases</p>
+                <p>Apache Doris:</p>
+                <ul>
+                    <li>Fixed editing table and column descriptions in the internal catalog</li>
+                </ul>
+                <p>BigQuery:</p>
+                <ul>
+                    <li>Fixed loss of microsecond precision for timestamps near the maximum supported date</li>
+                </ul>
+                <p>ClickHouse:</p>
+                <ul>
+                    <li>Added support for BFloat16 and Array(BFloat16) values</li>
+                    <li>Fixed column metadata loading on servers older than 22.12</li>
+                    <li>Fixed row counts for SELECT queries with JOIN syntax the parser cannot recognize (thanks to @ninadsutrave)</li>
+                    <li>Fixed server version detection for Altinity builds (thanks to @Forry-xrm)</li>
+                    <li>Fixed type loading when join_use_nulls is enabled (thanks to @pcbeingused33)</li>
+                </ul>
+                <p>CockroachDB:</p>
+                <ul>
+                    <li>Fixed segmented table exports failing after a full batch of rows</li>
+                </ul>
+                <p>Dameng:</p>
+                <ul>
+                    <li>Improved table DDL export to preserve native data types, schema names, and storage clauses</li>
+                </ul>
+                <p>Db2:</p>
+                <ul>
+                    <li>Fixed special registers being flagged as invalid column references in the SQL Editor</li>
+                    <li>Fixed table DDL generation when authorization options are unsupported and added a warning about potentially missing privileges</li>
+                </ul>
+                <p>Db2 for i:</p>
+                <ul>
+                    <li>Fixed SOCKS proxy connections to IBM i services that use additional ports</li>
+                </ul>
+                <p>Db2 LUW:</p>
+                <ul>
+                    <li>Added the Change password action to the connection context menu (thanks to @jongvvon)</li>
+                </ul>
+                <p>Denodo:</p>
+                <ul>
+                    <li>The JDBC driver is now downloaded from Denodo's Maven repository</li>
+                </ul>
+                <p>DuckDB:</p>
+                <ul>
+                    <li>Fixed active schema detection and SQL autocompletion (thanks to @leonardovida)</li>
+                </ul>
+                <p>Firebird:</p>
+                <ul>
+                    <li>Added Navigator entries for packages, routines, domains, exceptions, character sets, collations, roles, members, users, and object dependencies (thanks to @MartinKoeditz)</li>
+                    <li>Fixed procedure call generation to use only input parameters and the correct syntax for selectable and executable procedures</li>
+                </ul>
+                <p>Greenplum:</p>
+                <ul>
+                    <li>Reduced the time needed to load table dependencies</li>
+                </ul>
+                <p>Manticore Search:</p>
+                <ul>
+                    <li>Fixed invalid SQL when sorting data in ascending order</li>
+                </ul>
+                <p>MariaDB:</p>
+                <ul>
+                    <li>Fixed expired password changes for host-restricted accounts (thanks to @Forry-xrm)</li>
+                </ul>
+                <p>Mimer SQL:</p>
+                <ul>
+                    <li>Fixed reading BLOB, CLOB, and NCLOB columns with certain JDBC driver versions (thanks to @fredrikalund)</li>
+                </ul>
+                <p>MotherDuck:</p>
+                <ul>
+                    <li>Fixed connection failures by selecting a compatible JDBC driver by default</li>
+                </ul>
+                <p>MySQL:</p>
+                <ul>
+                    <li>Clarified hourly resource limits in the user editor (thanks to @yoni-yad2)</li>
+                    <li>Fixed DDL highlighting for ON UPDATE CURRENT_TIMESTAMP clauses and outline recognition for explicit NULL constraints</li>
+                    <li>Fixed native tools failing with non-ASCII usernames on Windows (thanks to @zsewasdsdsd)</li>
+                    <li>Preserved DEFINER and SQL SECURITY when saving views (thanks to @HMertly)</li>
+                </ul>
+                <p>MySQL and MariaDB:</p>
+                <ul>
+                    <li>Fixed quoting of identifiers named OFFSET in generated SQL (thanks to @Forry-xrm)</li>
+                </ul>
+                <p>Oracle:</p>
+                <ul>
+                    <li>Fixed errors displaying dependencies with unknown or missing object types (thanks to @webglobepl)</li>
+                    <li>Fixed schema-specific table filters being ignored when loading metadata</li>
+                </ul>
+                <p>PolarDB-X:</p>
+                <ul>
+                    <li>Fixed table creation during CSV imports and database transfers when a collation is specified</li>
+                </ul>
+                <p>PostgreSQL:</p>
+                <ul>
+                    <li>Added a direct SSL negotiation option for PostgreSQL 17 and later (thanks to @jhf)</li>
+                    <li>Added materialized views to the backup wizard's object list (thanks to @fizzbeom)</li>
+                    <li>Added total disk space calculation for partitioned tables, including nested partitions (thanks to @yoni-yad2)</li>
+                    <li>Fixed SQL syntax analysis of the `&amp;&amp;` overlap operator (thanks to @fizzbeom)</li>
+                    <li>Fixed SQL type names in generated DDL and table properties (thanks to @NikRom5531)</li>
+                    <li>Fixed UPDATE FROM generation for tables without a unique key (thanks to @pcbeingused33)</li>
+                    <li>Fixed autocompletion after IS DISTINCT FROM</li>
+                    <li>Fixed bulk loading into tables with unmapped target columns (thanks to @cypherbits)</li>
+                    <li>Fixed display of result sets containing rows but no columns (thanks to @NikRom5531)</li>
+                    <li>Fixed duplicate index definitions in generated DDL for exclusion constraints (thanks to @fizzbeom)</li>
+                    <li>Fixed function DDL omitting revoked PUBLIC and owner privileges when all privileges were revoked (thanks to @Rishavbhattarai)</li>
+                    <li>Fixed generated SQL that could truncate values when changing VARCHAR(n) to CHAR(n) (thanks to @seonwooj0810)</li>
+                    <li>Fixed opening table partitions from database object search (thanks to @guishiw)</li>
+                    <li>Fixed privilege handling for the PUBLIC pseudo-role and similarly named roles (thanks to @NikRom5531)</li>
+                    <li>Fixed query recognition and completion in CTEs containing DISTINCT ON, FETCH WITH TIES, or quoted EXTRACT fields</li>
+                    <li>Fixed removing a trigger comment incorrectly deleting the trigger (thanks to @Forry-xrm)</li>
+                    <li>Fixed repeated native client downloads when starting a backup</li>
+                    <li>Fixed the partition list not updating after refreshing a table (thanks to @NikRom5531)</li>
+                    <li>Preserved zero fractional-second precision in interval type definitions and generated DDL (thanks to @RupeshMaster)</li>
+                </ul>
+                <p>SAP HANA:</p>
+                <ul>
+                    <li>Fixed a connection wizard error when loading the saved database edition</li>
+                    <li>Fixed errors inserting rows into tables with automatically generated keys</li>
+                </ul>
+                <p>SQL Server:</p>
+                <ul>
+                    <li>Fixed alias completion in unfinished SELECT statements inside triggers</li>
+                    <li>Fixed column lengths in properties and DDL being read from the wrong database</li>
+                </ul>
+                <p>SQLite:</p>
+                <ul>
+                    <li>Fixed an error opening table diagrams</li>
+                </ul>
+                <p>StarRocks:</p>
+                <ul>
+                    <li>Added a connection setting to control result column metadata preloading and reduced unnecessary metadata queries</li>
+                    <li>Fixed inverted NOT NULL indicators for table columns (thanks to @teetajp)</li>
+                </ul>
+                <p>Sybase:</p>
+                <ul>
+                    <li>Removed trailing NUL characters from column defaults in generated DDL (thanks to @qq2514568380)</li>
+                </ul>
+                <p>Trino:</p>
+                <ul>
+                    <li>Added spatial data display for Geometry and SphericalGeography values (thanks to @raphaelauv)</li>
+                </ul>
+                <p>Vertica:</p>
+                <ul>
+                    <li>Fixed errors opening projections containing array columns (thanks to @Forry-xrm)</li>
+                </ul>
+                <p>Localization:</p>
+                <ul>
+                    <li>Updated the Brazilian Portuguese translation (thanks to @ivanlonel)</li>
+                    <li>Corrected German database object names and Navigator labels across multiple drivers (thanks to @MartinKoeditz)</li>
+                    <li>Standardized Russian terminology for database connections</li>
+                    <li>Localized database task statuses, progress messages, and data transfer errors</li>
+                </ul>
+            </description>
+            <url>https://github.com/dbeaver/dbeaver/releases/tag/26.3.1</url>
+        </release>
         <release version="26.3.0" date="2026-11-30">
             <description>
                 <p>Changes since 26.2.5:</p>
